@@ -14,11 +14,18 @@ pnpm install
 pnpm dev
 ```
 
-## Conteúdo e validação
-- O logótipo oficial está em `public/logo.jpg`.
-- A história do restaurante deve ser recolhida diretamente com o proprietário.
-- As fotografias de ambiente atualmente usadas são imagens temporárias de referência; substituir por fotografias reais antes da publicação final.
-- A morada e os horários só devem ser apresentados depois de confirmados.
-- A carta/menu e os preços permanecem ocultos até serem fornecidos e aprovados.
+## Conteúdo confirmado
+- Logótipo oficial: `public/logo.png`.
+- Nome: Restaurante D'Almeida.
+- Localidade: Oliveira de Azeméis, Portugal.
+- Telefone para contacto e reservas: +351 256 691 177.
+- Instagram: @restaurantedalmeida_.
+- A localização abre o Google Maps partilhado pelo restaurante.
 
-As reservas são encaminhadas para chamada telefónica: +351 256 691 177.
+## Conteúdo ainda por confirmar
+- Morada completa e horários.
+- História e apresentação do restaurante, a recolher diretamente com o proprietário.
+- Fotografias próprias do espaço e dos pratos.
+- Carta/menu e preços: permanecem ocultos até serem fornecidos e aprovados.
+
+O website evita apresentar conteúdo por confirmar como se fosse factual. O contacto telefónico e a localização são os principais caminhos de conversão.
