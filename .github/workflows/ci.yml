@@ -7,6 +7,7 @@ on:
   push:
     branches:
       - main
+      - feature/menu-demo-3d
 
 permissions:
   contents: read
