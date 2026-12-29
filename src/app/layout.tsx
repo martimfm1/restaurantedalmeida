@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://www.restaurantedalmeida.pt"),
   title: {
     default: "Restaurante D'Almeida | Oliveira de Azeméis",
     template: "%s | Restaurante D'Almeida",
