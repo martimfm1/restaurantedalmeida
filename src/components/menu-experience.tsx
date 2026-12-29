@@ -10,6 +10,7 @@ import { restaurant } from "@/content/restaurant";
 export function MenuExperience() {
   const [activeCategory, setActiveCategory] = useState<string>("Todos");
   const prefersReducedMotion = useReducedMotion();
+  const reduceMotion = prefersReducedMotion ?? true;
   const visibleDishes =
     activeCategory === "Todos"
       ? demoDishes
@@ -29,7 +30,7 @@ export function MenuExperience() {
         <div className="menu-intro-copy">
           <p>
             Uma primeira ideia de como os pratos podem ganhar destaque:
-            fotografia, detalhe e uma ementa simples de explorar.
+            imagem, detalhe e uma ementa simples de explorar.
           </p>
           <span className="demo-disclaimer">
             Demonstração: pratos, descrições, ilustrações e preços são exemplos
@@ -73,10 +74,10 @@ export function MenuExperience() {
               className="dish-card"
               key={dish.id}
               layout
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 22, rotateX: -5 }}
+              initial={reduceMotion ? false : { opacity: 0, y: 22, rotateX: -5 }}
               animate={{ opacity: 1, y: 0, rotateX: 0 }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: 12, scale: 0.98 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.34, ease: [0.22, 1, 0.36, 1] }}
+              exit={reduceMotion ? undefined : { opacity: 0, y: 12, scale: 0.98 }}
+              transition={{ duration: reduceMotion ? 0 : 0.34, ease: [0.22, 1, 0.36, 1] }}
               whileHover={prefersReducedMotion ? undefined : { y: -7, rotateX: 2, rotateY: -1.5 }}
               style={{ transformStyle: "preserve-3d" }}
             >
