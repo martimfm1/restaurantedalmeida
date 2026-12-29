@@ -11,10 +11,11 @@ import {
   X,
 } from "lucide-react";
 import { useState } from "react";
+import { restaurant } from "@/content/restaurant";
 
-const phone = "+351256691177";
-const instagram = "https://www.instagram.com/restaurantedalmeida_?fqnt=MXR4Z3YyazRycTdjMA==";
-const maps = "https://maps.app.goo.gl/CCUAd6MamXrGh6c96?g_st=ic";
+const phone = restaurant.phone.tel;
+const instagram = restaurant.social.instagram;
+const maps = restaurant.location.mapsUrl;
 
 const fadeUp = {
   hidden: { opacity: 0, y: 28 },
@@ -178,7 +179,7 @@ export default function Home() {
           <h2>A próxima boa<br /><em>memória começa aqui.</em></h2>
           <p>Estamos em Oliveira de Azeméis. Ligue-nos para reservar a sua mesa — teremos todo o gosto em recebê-lo.</p>
           <a className="visit-call" href={`tel:${phone}`}>
-            <span><Phone size={17} /> 256 691 177</span>
+            <span><Phone size={17} /> {restaurant.phone.display}</span>
             <ArrowUpRight size={19} />
           </a>
           <a className="map-link" href={maps} target="_blank" rel="noreferrer">
