@@ -6,7 +6,6 @@ Website institucional do Restaurante D'Almeida, em Oliveira de Azeméis.
 - Next.js App Router
 - React + TypeScript
 - Tailwind CSS v4
-- Framer Motion
 - Lucide
 
 ## Desenvolvimento
@@ -15,11 +14,11 @@ pnpm install
 pnpm dev
 ```
 
-## Conteúdo pendente de validação
-- Logótipo oficial e restantes assets de marca.
-- História do restaurante, a recolher junto do proprietário.
-- Fotografias reais do espaço e da experiência (as imagens atuais são apenas referências visuais temporárias).
-- Morada e horário de funcionamento.
-- Carta/menu e preços (não publicar até serem fornecidos e aprovados).
+## Conteúdo e validação
+- O logótipo oficial está em `public/logo.jpg`.
+- A história do restaurante deve ser recolhida diretamente com o proprietário.
+- As fotografias de ambiente atualmente usadas são imagens temporárias de referência; substituir por fotografias reais antes da publicação final.
+- A morada e os horários só devem ser apresentados depois de confirmados.
+- A carta/menu e os preços permanecem ocultos até serem fornecidos e aprovados.
 
-As reservas estão, nesta fase, encaminhadas para chamada telefónica: +351 256 691 177.
+As reservas são encaminhadas para chamada telefónica: +351 256 691 177.
