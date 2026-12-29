@@ -26,6 +26,13 @@ pnpm dev
 - Morada completa e horários.
 - História e apresentação do restaurante, a recolher diretamente com o proprietário.
 - Fotografias próprias do espaço e dos pratos.
-- Carta/menu e preços: permanecem ocultos até serem fornecidos e aprovados.
+- Ementa oficial e preços reais: permanecem desligados até serem fornecidos e aprovados.
+
+## Demonstração comercial
+- A secção Ementa usa conteúdos e preços fictícios, assinalados na própria interface.
+- As imagens dos pratos são ilustrações SVG originais e conceptuais, não fotografias do restaurante.
+- A página inclui animações subtis e filtros por categoria, com respeito pela preferência por movimento reduzido.
+- A proposta está marcada como conceptual e configurada com `noindex, nofollow` enquanto aguarda validação.
+- Substituir os exemplos por informação e fotografias autorizadas pelo proprietário antes de qualquer publicação oficial.
 
 O website evita apresentar conteúdo por confirmar como se fosse factual. O contacto telefónico e a localização são os principais caminhos de conversão.
