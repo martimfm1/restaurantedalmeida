@@ -24,6 +24,7 @@ export default function Home() {
         </a>
 
         <nav className="main-nav" aria-label="Navegação principal">
+          <a href="#casa">A casa</a>
           <a href="#contactos">Contactos</a>
           <a href={instagram} target="_blank" rel="noopener noreferrer">
             Instagram <ArrowUpRight aria-hidden="true" size={15} />
@@ -62,7 +63,32 @@ export default function Home() {
               Abrir no Google Maps <ArrowUpRight aria-hidden="true" size={16} />
             </a>
           </aside>
+        </section>
 
+        <section className="about-section" id="casa" aria-labelledby="about-title">
+          <div className="about-heading">
+            <p className="eyebrow">A CASA</p>
+            <h2 id="about-title">Os sabores<br />de <em>sempre.</em></h2>
+          </div>
+          <div className="about-copy">
+            <p className="about-lead">
+              Há uma ideia simples na forma como o Restaurante D’Almeida se apresenta:
+              sabores de sempre, preparados com paixão.
+            </p>
+            <p>
+              É essa a identidade que queremos dar a conhecer. Um restaurante em
+              Oliveira de Azeméis que convida a descobrir a sua proposta e a entrar
+              em contacto para fazer uma reserva.
+            </p>
+            <a className="about-link" href={`tel:${phone}`}>
+              Fale connosco <Phone aria-hidden="true" size={15} />
+            </a>
+          </div>
+          <div className="about-signature" aria-hidden="true">
+            <span>RESTAURANTE</span>
+            <strong>D’Almeida</strong>
+            <span>OLIVEIRA DE AZEMÉIS</span>
+          </div>
         </section>
 
         <section className="contact-section" id="contactos" aria-labelledby="contact-title">
