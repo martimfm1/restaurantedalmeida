@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { ArrowUpRight, Instagram, MapPin, Phone } from "lucide-react";
-import { MenuExperience } from "@/components/menu-experience";
 import { restaurant } from "@/content/restaurant";
 
 const phone = restaurant.phone.tel;
@@ -11,11 +10,6 @@ export default function Home() {
   return (
     <>
       <a className="skip-link" href="#conteudo">Saltar para o conteúdo</a>
-
-      <div className="proposal-ribbon" role="note">
-        <strong>PROPOSTA DE WEBSITE</strong>
-        <span>Apresentação conceptual · Conteúdos demonstrativos</span>
-      </div>
 
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="Restaurante D'Almeida — início">
@@ -30,7 +24,6 @@ export default function Home() {
         </a>
 
         <nav className="main-nav" aria-label="Navegação principal">
-          <a href="#ementa">Ementa</a>
           <a href="#casa">A casa</a>
           <a href="#contactos">Contactos</a>
           <a href={instagram} target="_blank" rel="noopener noreferrer">
@@ -98,8 +91,6 @@ export default function Home() {
           </div>
         </section>
 
-        <MenuExperience />
-
         <section className="contact-section" id="contactos" aria-labelledby="contact-title">
           <div className="contact-intro">
             <p className="eyebrow">CONTACTOS</p>
@@ -145,7 +136,6 @@ export default function Home() {
         <a className="back-top" href="#inicio">Voltar ao início ↑</a>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Restaurante D’Almeida</span>
-          <span className="footer-demo-note">Proposta conceptual · Conteúdos por validar</span>
           <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight aria-hidden="true" size={13} /></a>
         </div>
       </footer>
