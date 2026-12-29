@@ -17,7 +17,7 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#inicio" aria-label="Restaurante D'Almeida, início">
-          <Image src="/logo.jpg" alt="Logótipo do Restaurante D'Almeida" width={156} height={72} priority />
+          <Image src="/logo.png" alt="Logótipo do Restaurante D'Almeida" width={156} height={72} priority />
         </a>
         <nav className="desktop-nav" aria-label="Navegação principal">
           <a href="#casa">A casa</a><a href="#ambiente">O ambiente</a><a href="#visita">Como chegar</a>
@@ -87,7 +87,7 @@ export default function Home() {
 
       <footer className="footer">
         <div className="footer-main">
-          <a className="footer-brand" href="#inicio"><Image src="/logo.jpg" alt="Logótipo do Restaurante D'Almeida" width={150} height={70} /></a>
+          <a className="footer-brand" href="#inicio"><Image src="/logo.png" alt="Logótipo do Restaurante D'Almeida" width={150} height={70} /></a>
           <p>{restaurant.tagline}</p>
           <div className="footer-links">
             <a href={instagram} target="_blank" rel="noreferrer" aria-label="Instagram do Restaurante D'Almeida"><Instagram size={19} /></a>
