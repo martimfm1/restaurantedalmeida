@@ -19,7 +19,7 @@ export function MenuExperience() {
     <section className="menu-section" id="ementa" aria-labelledby="menu-title">
       <div className="menu-topline">
         <p className="eyebrow">UMA AMOSTRA DA EMENTA</p>
-        <span className="menu-edition">PROPOSTA VISUAL · 2027</span>
+        <span className="menu-edition">PROPOSTA VISUAL · DEMONSTRAÇÃO</span>
       </div>
 
       <div className="menu-intro">
@@ -63,6 +63,7 @@ export function MenuExperience() {
       <motion.div
         className="dish-grid"
         layout
+        role="group"
         aria-live="polite"
         aria-label="Pratos de demonstração"
       >
