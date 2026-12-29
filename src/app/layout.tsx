@@ -7,15 +7,15 @@ export const metadata: Metadata = {
     template: "%s | Restaurante D'Almeida",
   },
   description:
-    "Proposta conceptual de website para o Restaurante D'Almeida, em Oliveira de Azeméis. Conteúdos demonstrativos sujeitos a validação.",
+    "Sabores de sempre, preparados com paixão. Descubra o Restaurante D'Almeida, em Oliveira de Azeméis.",
   openGraph: {
     type: "website",
     locale: "pt_PT",
     siteName: "Restaurante D'Almeida",
     title: "Restaurante D'Almeida",
-    description: "Proposta conceptual · Conteúdos demonstrativos.",
+    description: "Sabores de sempre, preparados com paixão.",
   },
-  robots: { index: false, follow: false },
+  robots: { index: true, follow: true },
 };
 
 export const viewport: Viewport = {
