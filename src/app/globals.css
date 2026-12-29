@@ -502,7 +502,11 @@ a:focus-visible, button:focus-visible {
   z-index: 1;
   top: 14px;
   color: #FDFBF6;
-  text-shadow: 0 1px 5px rgba(30, 25, 20, .45);
+  padding: 5px 8px;
+  border-radius: 2px;
+  color: #FDFBF6;
+  background: rgba(51, 47, 41, .84);
+  text-shadow: none;
   font-size: 9px;
   font-weight: 700;
   letter-spacing: .1em;
@@ -522,7 +526,7 @@ a:focus-visible, button:focus-visible {
   text-transform: uppercase;
 }
 .dish-card-meta span:last-child:not(:first-child) {
-  color: #8A7B68;
+  color: #675A49;
   font-weight: 500;
   letter-spacing: .04em;
   text-align: right;
@@ -559,7 +563,7 @@ a:focus-visible, button:focus-visible {
 .dish-price-note {
   display: inline-block;
   margin-top: 13px;
-  color: #806E58;
+  color: #675A49;
   font-size: 10px;
   letter-spacing: .045em;
 }
