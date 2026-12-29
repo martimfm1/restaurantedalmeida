@@ -63,7 +63,6 @@ export default function Home() {
             </a>
           </aside>
 
-          <span className="hero-index" aria-hidden="true">D’A</span>
         </section>
 
         <section className="contact-section" id="contactos" aria-labelledby="contact-title">
