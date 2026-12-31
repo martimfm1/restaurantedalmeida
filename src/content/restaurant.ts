@@ -14,7 +14,7 @@ export const restaurant = {
   },
   location: {
     mapsUrl: "https://maps.app.goo.gl/skCk4K62v5GrvaAj8",
-    address: null as string | null,
+    address: { rua: "Rua Dr. Agostinho Gomes 7", codigoPostal: "3720-154" },
   },
   // Preencher apenas depois de recolher a história diretamente com o proprietário.
   story: null as string | null,

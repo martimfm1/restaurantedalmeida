@@ -6,7 +6,7 @@ import { Livro } from "@/components/livro/livro";
 import { Marca } from "@/components/marca";
 import { restaurant } from "@/content/restaurant";
 
-const { phone, location, social, city, country } = restaurant;
+const { phone, location, social, city } = restaurant;
 
 const dadosEstruturados = {
   "@context": "https://schema.org",
@@ -15,7 +15,7 @@ const dadosEstruturados = {
   slogan: restaurant.assinatura,
   telephone: phone.tel,
   servesCuisine: "Portuguesa",
-  address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "PT" },
+  address: { "@type": "PostalAddress", streetAddress: location.address.rua, postalCode: location.address.codigoPostal, addressLocality: city, addressCountry: "PT" },
   hasMap: location.mapsUrl,
   sameAs: [social.instagram],
 };
@@ -45,7 +45,7 @@ export default function Home() {
             <li>
               <a href={location.mapsUrl} target="_blank" rel="noopener noreferrer">
                 <span>Como chegar</span>
-                <small>{city}, {country}</small>
+                <small>{location.address.rua}, {location.address.codigoPostal} {city}</small>
               </a>
             </li>
             <li>

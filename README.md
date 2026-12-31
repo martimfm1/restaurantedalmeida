@@ -19,13 +19,13 @@ pnpm dev
 ## Conteúdo confirmado
 - Logótipo oficial: `public/logo.png`.
 - Nome: Restaurante D'Almeida.
-- Localidade: Oliveira de Azeméis, Portugal.
+- Morada (ficha do Google): Rua Dr. Agostinho Gomes 7, 3720-154 Oliveira de Azeméis.
 - Telefone para contacto e reservas: +351 256 691 177.
 - Instagram: @restaurantedalmeida_.
 - A localização abre o Google Maps partilhado pelo restaurante.
 
 ## Conteúdo ainda por confirmar
-- Morada completa e horários.
+- Horários.
 - História e apresentação do restaurante, a recolher diretamente com o proprietário.
 - Fotografias próprias do espaço e dos pratos.
 - Ementa oficial e preços reais: permanecem desligados até serem fornecidos e aprovados.
