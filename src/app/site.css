@@ -97,7 +97,8 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .sem-3d .tela, .sem-3d .indice { display: none; }
 .sem-3d .rosto { position: static; width: auto; padding: 88px var(--margem) 0; }
 .sem-3d .rosto > * { translate: none; }
-.sem-3d .rosto .botao { display: none; }
+.sem-3d .rosto p, .sem-3d .rosto .botao { display: none; }
+.trilho.sem-3d { height: auto; }
 .sem-3d .painel { position: static; transform: none; width: auto; max-width: 60rem; padding: 48px var(--margem); opacity: 1; visibility: visible; }
 .sem-3d .capitulos { grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: 40px; }
 .sem-3d .capitulo { grid-area: auto; visibility: visible; }
