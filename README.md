@@ -49,3 +49,10 @@ Abertura, a casa, assinatura, o espaço, a ementa em livro pop-up e contactos. O
 - Substituir os exemplos por informação e fotografias autorizadas pelo proprietário antes de qualquer publicação oficial.
 
 O website evita apresentar conteúdo por confirmar como se fosse factual. O contacto telefónico e a localização são os principais caminhos de conversão.
+
+## SEO e motores de IA
+- `src/content/restaurant.ts`: nome, morada e telefone. Alimenta o texto, os metadados, o JSON-LD e o `llms.txt`.
+- `src/content/perguntas.ts`: perguntas frequentes visíveis na página e nos dados estruturados.
+- `src/content/dados-estruturados.ts`: a ementa só entra quando `confirmada` for `true` em `ementa.ts`.
+- O endereço público vem do domínio de produção no Vercel. Para o fixar à mão, definir `NEXT_PUBLIC_SITE_URL`.
+- Quando houver horário confirmado, acrescentá-lo às perguntas e ao JSON-LD (`openingHoursSpecification`).

@@ -1,6 +1,7 @@
 import "@fontsource/italiana/400.css";
 import "@fontsource-variable/hanken-grotesk/wght.css";
 import "./site.css";
+import type { Metadata } from "next";
 import Image from "next/image";
 import { Casa } from "@/components/casa";
 import { Livro } from "@/components/livro/livro";
@@ -9,37 +10,32 @@ import { cenasEspaco, mesaPosta } from "@/components/livro/arte";
 import { Topo } from "@/components/topo";
 import { Recorte } from "@/components/recorte";
 import { espaco } from "@/content/espaco";
+import { dadosEstruturados } from "@/content/dados-estruturados";
+import { perguntas } from "@/content/perguntas";
 import { restaurant } from "@/content/restaurant";
 
 const { phone, location, social, city } = restaurant;
 
-const dadosEstruturados = {
-  "@context": "https://schema.org",
-  "@type": "Restaurant",
-  name: restaurant.name,
-  slogan: restaurant.assinatura,
-  telephone: phone.tel,
-  servesCuisine: "Portuguesa",
-  address: { "@type": "PostalAddress", streetAddress: location.address.rua, postalCode: location.address.codigoPostal, addressLocality: city, addressCountry: "PT" },
-  hasMap: location.mapsUrl,
-  sameAs: [social.instagram],
-};
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
     <>
       <a className="saltar" href="#casa">Saltar para o conteúdo</a>
       <noscript>
-        <style>{`.marca-recorte{clip-path:none}.trilho{height:auto}.palco{position:static;height:auto}.tela,.rosto{display:none}.painel{position:static;opacity:1;visibility:visible}.capitulo{position:static;visibility:visible}`}</style>
+        <style>{`.marca-recorte{clip-path:none}.trilho{height:auto}.palco{position:static;height:auto}.tela,.rosto{display:none}.painel{position:static;max-height:none;transform:none;opacity:1;visibility:visible}.capitulo{position:static;visibility:visible}`}</style>
       </noscript>
 
       <Topo />
 
       <main>
         <section id="inicio" className="abertura">
-          <h1><Marca animar /></h1>
+          <h1>
+            <span className="so-leitor">Restaurante D’Almeida, em {city}</span>
+            <Marca animar decorativa />
+          </h1>
           <div className="abertura-texto">
-            <p>Um restaurante de sabores de sempre, em {city}.</p>
+            <p>Cozinha portuguesa, de sabores de sempre, em {city}.</p>
             <div>
               <a className="botao" href={`tel:${phone.tel}`}>Ligar para reservar</a>
               <a className="ligacao" href="#casa">Conhecer a casa</a>
@@ -86,6 +82,18 @@ export default function Home() {
 
         <Livro />
 
+        <section id="perguntas" className="perguntas">
+          <h2>Antes de vir</h2>
+          <dl>
+            {perguntas.map((p) => (
+              <div key={p.pergunta}>
+                <dt>{p.pergunta}</dt>
+                <dd>{p.resposta}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
         <section id="visitar" className="visitar">
           <h2>Guardamos-lhe mesa?</h2>
           <a className="telefone" href={`tel:${phone.tel}`}>{phone.display}</a>
@@ -116,7 +124,7 @@ export default function Home() {
       </footer>
 
       <a className="ligar" href={`tel:${phone.tel}`}>Ligar para reservar</a>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados).replace(/</g, "\\u003c") }} />
     </>
   );
 }

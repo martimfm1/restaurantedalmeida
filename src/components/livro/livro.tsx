@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { animate, createTimeline, createTimer, onScroll, spring, stagger, type Timeline } from "animejs";
 import { ementa } from "@/content/ementa";
 import { restaurant } from "@/content/restaurant";
-import type { Estado } from "./cena";
+import type { Estado, Zonas } from "./cena";
 
 const { capitulos, confirmada } = ementa;
 
@@ -18,6 +18,24 @@ const estadoInicial = (): Estado => ({
   f0: 0, f1: 0, f2: 0,
   p0: 0, p1: 0, p2: 0, p3: 0,
 });
+
+/** Mede o espaço que o texto deixa livre para o livro. Acima de 860 px o enquadramento é fixo. */
+function medirZonas(palco: HTMLElement, rosto: HTMLElement, painel: HTMLElement): Zonas {
+  const { clientWidth: w, clientHeight: h } = palco;
+  const deitado = h < 460 && w > h; // telemóvel na horizontal: texto à esquerda, livro à direita
+  if (w >= 860 && !deitado) return null;
+  if (deitado) {
+    const x = painel.offsetLeft + painel.offsetWidth + 12;
+    const area = { x, y: 8, w: w - x - 12, h: h - 16 };
+    return { capa: { ...area, h: h - 40 }, menu: area };
+  }
+  const topo = rosto.offsetTop + rosto.offsetHeight + 12;
+  const base = painel.offsetTop + painel.offsetHeight;
+  return {
+    capa: { x: 0, y: topo, w, h: base - topo },
+    menu: { x: 0, y: 10, w, h: painel.offsetTop - 20 },
+  };
+}
 
 function linhaDoTempo(estado: Estado, rosto: HTMLElement, painel: HTMLElement) {
   const tl = createTimeline({ autoplay: false, defaults: { ease: "linear" } });
@@ -136,8 +154,24 @@ export function Livro() {
       }
       canvas.dataset.pronto = "sim";
 
-      // Desenha apenas quando algo muda
+      // O livro ocupa sempre o espaço que o texto deixa livre
       let assinatura = "";
+      let zonas: Zonas = null;
+      const palco = canvas.parentElement!;
+      const medir = () => {
+        zonas = medirZonas(palco, rosto.current!, painel.current!);
+        assinatura = "";
+      };
+      medir();
+      const ro = new ResizeObserver(medir);
+      [palco, rosto.current!, painel.current!].forEach((n) => ro.observe(n));
+      limpar.push(() => ro.disconnect());
+      // O iOS descarta o contexto WebGL em segundo plano: redesenhar quando volta
+      const refazer = () => { assinatura = ""; };
+      canvas.addEventListener("webglcontextrestored", refazer);
+      limpar.push(() => canvas.removeEventListener("webglcontextrestored", refazer));
+
+      // Desenha apenas quando algo muda
       const relogio = createTimer({
         onUpdate: (r) => {
           if (!calmo) marcar();
@@ -145,7 +179,7 @@ export function Livro() {
           const flutua = !calmo && estado.vista < 0.98;
           if (nova === assinatura && !flutua) return;
           assinatura = nova;
-          cena.desenhar(r.currentTime, calmo);
+          cena.desenhar(r.currentTime, calmo, zonas);
         },
       });
       limpar.push(() => relogio.revert());
@@ -244,7 +278,7 @@ export function Livro() {
             ))}
           </div>
           {!confirmada && (
-            <p className="nota">Ementa ilustrativa. Para saber os pratos do dia, <a href={`tel:${restaurant.phone.tel}`}>ligue {restaurant.phone.display}</a>.</p>
+            <p className="nota">Ementa ilustrativa. Pratos do dia: <a href={`tel:${restaurant.phone.tel}`}>{restaurant.phone.display}</a></p>
           )}
         </div>
       </div>

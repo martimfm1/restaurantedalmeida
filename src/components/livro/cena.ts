@@ -23,6 +23,13 @@ export type Estado = {
   giroY: number;
 };
 
+/**
+ * Espaço livre para o livro, em píxeis da tela, medido a partir do texto que o rodeia.
+ * null: composição larga, com enquadramento fixo ao lado do painel.
+ */
+export type Area = { x: number; y: number; w: number; h: number };
+export type Zonas = { capa: Area; menu: Area } | null;
+
 const L = 1.5; // largura da página
 const A = 2.1; // altura da página
 const MIOLO = 0.07;
@@ -200,7 +207,7 @@ export async function criarCena(canvas: HTMLCanvasElement, capitulos: Capitulo[]
   const sol = new THREE.DirectionalLight("#FFF6E8", 1.72);
   sol.position.set(-3.2, 6, 3.4);
   sol.castShadow = true;
-  sol.shadow.mapSize.set(2048, 2048);
+  sol.shadow.mapSize.setScalar(canvas.clientWidth < 960 ? 1024 : 2048);
   sol.shadow.radius = 5;
   sol.shadow.bias = -0.0006;
   sol.shadow.normalBias = 0.012;
@@ -310,18 +317,22 @@ export async function criarCena(canvas: HTMLCanvasElement, capitulos: Capitulo[]
   };
 
   const alvo = new THREE.Vector3();
-  const desenhar = (tempo: number, repouso: boolean) => {
+  const desenhar = (tempo: number, repouso: boolean, zonas: Zonas) => {
     redimensionar();
     if (!largura) return;
     const { capa: t, vista: v } = estado;
-    const estreito = largura < 860;
 
     // --- câmara ---
     const tan = Math.tan(THREE.MathUtils.degToRad(camara.fov / 2));
-    const fracL = estreito ? 0.96 : 0.69;
-    const fracA = estreito ? 0.5 : 0.8;
-    const dMenu = Math.max(3.35 / (2 * tan * camara.aspect * fracL), 2.75 / (2 * tan * fracA));
-    const dCapa = Math.max(2.3 / (2 * tan * (estreito ? 0.42 : 0.7)), 1.8 / (2 * tan * camara.aspect * 0.8));
+    // distância a que `u` unidades da cena ocupam `px` píxeis da tela
+    const distancia = (u: number, px: number) => (u * altura) / (2 * tan * Math.max(px, 40));
+    const { capa: zc, menu: zm } = zonas ?? {};
+    const dMenu = zm
+      ? Math.max(distancia(3.35, zm.w * 0.96), distancia(2.35, zm.h))
+      : Math.max(distancia(3.35, largura * 0.69), distancia(2.75, altura * 0.8));
+    const dCapa = zc
+      ? Math.max(distancia(2.7, zc.w * 0.9), distancia(2.85, zc.h))
+      : Math.max(distancia(1.8, largura * 0.8), distancia(2.3, altura * 0.7));
     const d = lerp(dCapa, dMenu, v);
     const elev = lerp(0.5, 0.74, v) + estado.giroX;
     const az = estado.giroY;
@@ -333,8 +344,11 @@ export async function criarCena(canvas: HTMLCanvasElement, capitulos: Capitulo[]
     );
     camara.lookAt(alvo);
     // desloca o enquadramento para dar lugar ao texto
-    const ox = estreito ? 0 : -largura * 0.15;
-    const oy = estreito ? lerp(-altura * 0.1, altura * 0.17, v) : -altura * 0.03;
+    const desvio = (z: Area) => [largura / 2 - (z.x + z.w / 2), altura / 2 - (z.y + z.h / 2)];
+    const [cx, cy] = zc ? desvio(zc) : [-largura * 0.15, -altura * 0.03];
+    const [mx, my] = zm ? desvio(zm) : [-largura * 0.15, -altura * 0.03];
+    const ox = lerp(cx, mx, v);
+    const oy = lerp(cy, my, v);
     camara.setViewOffset(largura, altura, ox, oy, largura, altura);
 
     // --- livro ---

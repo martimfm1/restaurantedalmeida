@@ -1,3 +1,11 @@
+/**
+ * Endereço público do site. No Vercel usa o domínio de produção do projeto;
+ * NEXT_PUBLIC_SITE_URL tem prioridade, se for definido.
+ */
+export const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : "http://localhost:3000");
+
 export const restaurant = {
   name: "Restaurante D'Almeida",
   assinatura: "D’alma e tradição",

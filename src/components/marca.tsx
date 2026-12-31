@@ -7,7 +7,7 @@ const LETRAS = [0, 122, 212, 300, 412, 512, 556, 672, 764];
 const LINHA = 79; // altura do traço que atravessa o logótipo
 
 /** Logótipo. Com `animar`, as letras abrem a partir do traço central. */
-export function Marca({ animar = false, className }: { animar?: boolean; className?: string }) {
+export function Marca({ animar = false, decorativa = false, className }: { animar?: boolean; decorativa?: boolean; className?: string }) {
   const id = `m${useId().replace(/[^a-zA-Z0-9]/g, "")}`;
   const ref = useRef<SVGSVGElement>(null);
 
@@ -34,7 +34,7 @@ export function Marca({ animar = false, className }: { animar?: boolean; classNa
   }, [animar]);
 
   return (
-    <svg ref={ref} className={className} viewBox="0 0 764 215" role="img" aria-label="Restaurante D’Almeida, d’alma e tradição">
+    <svg ref={ref} className={className} viewBox="0 0 764 215" {...(decorativa ? { "aria-hidden": true } : { role: "img", "aria-label": "Restaurante D’Almeida, d’alma e tradição" })}>
       {animar && (
         <clipPath id={id}>
           {LETRAS.slice(0, -1).map((x, i) => (
