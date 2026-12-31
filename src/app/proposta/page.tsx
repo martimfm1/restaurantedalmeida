@@ -145,6 +145,7 @@ export default function Home() {
         <a className="back-top" href="#inicio">Voltar ao início ↑</a>
         <div className="footer-bottom">
           <span>© {new Date().getFullYear()} Restaurante D’Almeida</span>
+          <span>made by <a href="https://silentra.me" target="_blank" rel="noopener" style={{ textDecoration: "underline" }}>silentra</a></span>
           <span className="footer-demo-note">Proposta conceptual · Conteúdos por validar</span>
           <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight aria-hidden="true" size={13} /></a>
         </div>
