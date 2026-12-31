@@ -6,7 +6,9 @@ Website institucional do Restaurante D'Almeida, em Oliveira de Azeméis.
 - Next.js App Router
 - React + TypeScript
 - Tailwind CSS v4
-- Lucide
+- Three.js (livro pop-up em 3D)
+- anime.js (linha de tempo ligada ao scroll e restantes animações)
+- Lucide (apenas em `/proposta`)
 
 ## Desenvolvimento
 ```bash
@@ -28,7 +30,15 @@ pnpm dev
 - Fotografias próprias do espaço e dos pratos.
 - Ementa oficial e preços reais: permanecem desligados até serem fornecidos e aprovados.
 
-## Demonstração comercial
+## Página inicial: a ementa em livro pop-up
+- `src/content/ementa.ts`: pratos da ementa. **São exemplos por confirmar.** Trocar pelos reais, com preço opcional, e passar `confirmada` a `true` para retirar o aviso de ementa ilustrativa. A cena 3D espera quatro capítulos com até quatro pratos cada.
+- `src/components/livro/arte.ts`: ilustrações em SVG, uma lista de camadas de papel por capítulo.
+- `src/components/livro/cena.ts`: cena Three.js. Só lê o objeto `Estado`.
+- `src/components/livro/livro.tsx`: o anime.js anima o `Estado` com o scroll, e trata do texto e da navegação.
+- Sem WebGL a ementa aparece em lista. Com movimento reduzido, o livro muda de capítulo sem animação.
+- `public/marca.svg` é o logótipo vetorizado a partir de `public/logo.png`.
+
+## Demonstração anterior (`/proposta`)
 - A secção Ementa usa conteúdos e preços fictícios, assinalados na própria interface.
 - As imagens dos pratos são ilustrações SVG originais e conceptuais, não fotografias do restaurante.
 - A página inclui animações subtis e filtros por categoria, com respeito pela preferência por movimento reduzido.

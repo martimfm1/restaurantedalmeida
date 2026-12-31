@@ -1,148 +1,70 @@
-import Image from "next/image";
-import { ArrowUpRight, Instagram, MapPin, Phone } from "lucide-react";
+import "@fontsource/italiana/400.css";
+import "@fontsource-variable/hanken-grotesk/wght.css";
+import "./site.css";
+import { Casa } from "@/components/casa";
+import { Livro } from "@/components/livro/livro";
+import { Marca } from "@/components/marca";
 import { restaurant } from "@/content/restaurant";
 
-const phone = restaurant.phone.tel;
-const maps = restaurant.location.mapsUrl;
-const instagram = restaurant.social.instagram;
+const { phone, location, social, city, country } = restaurant;
+
+const dadosEstruturados = {
+  "@context": "https://schema.org",
+  "@type": "Restaurant",
+  name: restaurant.name,
+  slogan: restaurant.assinatura,
+  telephone: phone.tel,
+  servesCuisine: "Portuguesa",
+  address: { "@type": "PostalAddress", addressLocality: city, addressCountry: "PT" },
+  hasMap: location.mapsUrl,
+  sameAs: [social.instagram],
+};
 
 export default function Home() {
   return (
     <>
-      <a className="skip-link" href="#conteudo">Saltar para o conteúdo</a>
+      <a className="saltar" href="#casa">Saltar a animação</a>
+      <noscript>
+        <style>{`.marca-recorte{clip-path:none}.trilho{height:auto}.palco{position:static;height:auto}.tela{display:none}.painel{position:static;opacity:1;visibility:visible}.capitulo{position:static;visibility:visible}`}</style>
+      </noscript>
 
-      <header className="site-header">
-        <a className="brand" href="#inicio" aria-label="Restaurante D'Almeida — início">
-          <Image
-            src="/logo.png"
-            alt="Restaurante D'Almeida"
-            width={180}
-            height={84}
-            priority
-            sizes="(max-width: 640px) 132px, 180px"
-          />
-        </a>
+      <main>
+        <Livro />
 
-        <nav className="main-nav" aria-label="Navegação principal">
-          <a href="#casa">A casa</a>
-          <a href="#contactos">Contactos</a>
-          <a href={instagram} target="_blank" rel="noopener noreferrer">
-            Instagram <ArrowUpRight aria-hidden="true" size={15} />
-          </a>
-        </nav>
+        <Casa frase="Sabores de sempre, preparados com paixão.">
+          <p>
+            O D’Almeida abriu em {restaurant.desde}, em {city}. A assinatura diz ao que vem: d’alma e tradição.
+          </p>
+        </Casa>
 
-        <a className="header-call" href={`tel:${phone}`}>
-          <Phone aria-hidden="true" size={16} />
-          <span>Ligar para reservar</span>
-        </a>
-      </header>
-
-      <main id="conteudo">
-        <section className="hero" id="inicio" aria-labelledby="hero-title">
-          <div className="hero-copy">
-            <p className="eyebrow">OLIVEIRA DE AZEMÉIS · PORTUGAL</p>
-            <h1 id="hero-title">Restaurante<br /><em>D’Almeida.</em></h1>
-            <p className="tagline">{restaurant.tagline}</p>
-            <div className="hero-actions">
-              <a className="button button-primary" href={`tel:${phone}`}>
-                <Phone aria-hidden="true" size={17} />
-                Ligar para reservar
+        <section id="visitar" className="visitar">
+          <h2>Guardamos-lhe mesa?</h2>
+          <a className="telefone" href={`tel:${phone.tel}`}>{phone.display}</a>
+          <p className="visitar-nota">As reservas fazem-se por telefone. Pergunte também pelo horário e pelos pratos do dia.</p>
+          <ul>
+            <li>
+              <a href={location.mapsUrl} target="_blank" rel="noopener noreferrer">
+                <span>Como chegar</span>
+                <small>{city}, {country}</small>
               </a>
-              <a className="text-link" href={maps} target="_blank" rel="noopener noreferrer">
-                Ver localização <ArrowUpRight aria-hidden="true" size={17} />
+            </li>
+            <li>
+              <a href={social.instagram} target="_blank" rel="noopener noreferrer">
+                <span>Instagram</span>
+                <small>@restaurantedalmeida_</small>
               </a>
-            </div>
-          </div>
-
-          <aside className="hero-aside" aria-label="Informações do restaurante">
-            <span className="aside-label">FALE CONNOSCO</span>
-            <a className="phone-number" href={`tel:${phone}`}>{restaurant.phone.display}</a>
-            <span className="aside-rule" aria-hidden="true" />
-            <p>Oliveira de Azeméis<br />Portugal</p>
-            <a className="map-link" href={maps} target="_blank" rel="noopener noreferrer">
-              Abrir no Google Maps <ArrowUpRight aria-hidden="true" size={16} />
-            </a>
-          </aside>
-        </section>
-
-        <section className="about-section" id="casa" aria-labelledby="about-title">
-          <div className="about-heading">
-            <p className="eyebrow">A CASA</p>
-            <h2 id="about-title">Os sabores<br />de <em>sempre.</em></h2>
-          </div>
-          <div className="about-copy">
-            <p className="about-lead">
-              Há uma ideia simples na forma como o Restaurante D’Almeida se apresenta:
-              sabores de sempre, preparados com paixão.
-            </p>
-            <p>
-              É essa a identidade que queremos dar a conhecer. Um restaurante em
-              Oliveira de Azeméis que convida a descobrir a sua proposta e a entrar
-              em contacto para fazer uma reserva.
-            </p>
-            <a className="about-link" href={`tel:${phone}`}>
-              Fale connosco <Phone aria-hidden="true" size={15} />
-            </a>
-          </div>
-          <div className="about-signature" aria-hidden="true">
-            <span>RESTAURANTE</span>
-            <strong>D’Almeida</strong>
-            <span>OLIVEIRA DE AZEMÉIS</span>
-          </div>
-        </section>
-
-        <section className="contact-section" id="contactos" aria-labelledby="contact-title">
-          <div className="contact-intro">
-            <p className="eyebrow">CONTACTOS</p>
-            <h2 id="contact-title">Estamos por<br /><em>perto.</em></h2>
-          </div>
-
-          <div className="contact-details">
-            <a className="contact-row" href={`tel:${phone}`}>
-              <span className="contact-icon"><Phone aria-hidden="true" size={19} /></span>
-              <span className="contact-copy">
-                <span className="contact-label">Telefone</span>
-                <span className="contact-value">{restaurant.phone.display}</span>
-              </span>
-              <ArrowUpRight className="contact-arrow" aria-hidden="true" size={20} />
-            </a>
-
-            <a className="contact-row" href={maps} target="_blank" rel="noopener noreferrer">
-              <span className="contact-icon"><MapPin aria-hidden="true" size={19} /></span>
-              <span className="contact-copy">
-                <span className="contact-label">Localização</span>
-                <span className="contact-value">Oliveira de Azeméis, Portugal</span>
-              </span>
-              <ArrowUpRight className="contact-arrow" aria-hidden="true" size={20} />
-            </a>
-
-            <a className="contact-row" href={instagram} target="_blank" rel="noopener noreferrer">
-              <span className="contact-icon"><Instagram aria-hidden="true" size={19} /></span>
-              <span className="contact-copy">
-                <span className="contact-label">Instagram</span>
-                <span className="contact-value">@restaurantedalmeida_</span>
-              </span>
-              <ArrowUpRight className="contact-arrow" aria-hidden="true" size={20} />
-            </a>
-          </div>
+            </li>
+          </ul>
         </section>
       </main>
 
-      <footer className="site-footer">
-        <a className="footer-brand" href="#inicio" aria-label="Voltar ao início">
-          <Image src="/logo.png" alt="" width={148} height={69} sizes="148px" />
-        </a>
-        <p>{restaurant.name}<br /><span>{restaurant.city}, {restaurant.country}</span></p>
-        <a className="back-top" href="#inicio">Voltar ao início ↑</a>
-        <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} Restaurante D’Almeida</span>
-          <a href={instagram} target="_blank" rel="noopener noreferrer">Instagram <ArrowUpRight aria-hidden="true" size={13} /></a>
-        </div>
+      <footer className="rodape">
+        <Marca />
+        <p>© {new Date().getFullYear()} {restaurant.name}. Website por Silentra.</p>
       </footer>
 
-      <a className="mobile-call" href={`tel:${phone}`}>
-        <Phone aria-hidden="true" size={17} /> Ligar para reservar
-      </a>
+      <a className="ligar" href={`tel:${phone.tel}`}>Ligar para reservar</a>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(dadosEstruturados) }} />
     </>
   );
 }
