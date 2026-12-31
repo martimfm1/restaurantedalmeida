@@ -30,7 +30,10 @@ pnpm dev
 - Fotografias próprias do espaço e dos pratos.
 - Ementa oficial e preços reais: permanecem desligados até serem fornecidos e aprovados.
 
-## Página inicial: a ementa em livro pop-up
+## Página inicial
+Abertura, a casa, assinatura, o espaço, a ementa em livro pop-up e contactos. Os textos de apresentação são uma proposta, por validar com o restaurante.
+- `src/content/espaco.ts`: fotografias do restaurante. Enquanto não houver, aparecem ilustrações assinaladas como provisórias.
+- `src/components/recorte.tsx`: cenas de papel recortado em SVG, animadas com anime.js.
 - `src/content/ementa.ts`: pratos da ementa. **São exemplos por confirmar.** Trocar pelos reais, com preço opcional, e passar `confirmada` a `true` para retirar o aviso de ementa ilustrativa. A cena 3D espera quatro capítulos com até quatro pratos cada.
 - `src/components/livro/arte.ts`: ilustrações em SVG, uma lista de camadas de papel por capítulo.
 - `src/components/livro/cena.ts`: cena Three.js. Só lê o objeto `Estado`.

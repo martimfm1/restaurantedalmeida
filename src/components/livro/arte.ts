@@ -235,3 +235,80 @@ export const recortes: Record<"entradas" | "peixe" | "carne" | "sobremesas", Cam
 };
 
 export const ramoDecorativo = ramo(0, 0, 150, 190, 262, 10, 34);
+
+/* ---------- Cenas da página (fora do livro) ---------- */
+
+/** Uma cena é uma lista de planos de papel, do fundo para a frente. */
+export type Cena = { caixa: string; planos: string[] };
+
+const em = (x: number, y: number, k: number, svg: string) => `<g transform="translate(${x},${y}) scale(${k})">${svg}</g>`;
+const juntar = (id: keyof typeof recortes, de = 0, ate = 99) => recortes[id].slice(de, ate).map((c) => c.svg).join("");
+
+const cadeira = (x: number, y: number, k: number) =>
+  em(x, y, k,
+    f("M-48 0L-48 -120C-48 -158 -28 -172 0 -172C28 -172 48 -158 48 -120L48 0L36 0L36 -118C36 -148 22 -160 0 -160C-22 -160 -36 -148 -36 -118L-36 0Z", COR.beringela) +
+    s("M-18 -156L-18 -44M0 -160L0 -44M18 -156L18 -44", COR.beringela, 5) + s("M-42 -44L42 -44", COR.beringela, 9));
+
+const garrafa = (x: number, y: number, k: number) =>
+  em(x, y, k,
+    f("M-22 0L-22 -96C-22 -116 -8 -118 -8 -136L-8 -178L8 -178L8 -136C8 -118 22 -116 22 -96L22 0Z", COR.folha) +
+    f("M-9.5 -182L9.5 -182L9.5 -156L-9.5 -156Z", COR.beringela) + f("M-22 -84L22 -84L22 -28L-22 -28Z", COR.papel) + s("M-13 -64L13 -64M-13 -54L13 -54M-13 -44L4 -44", COR.violeta, 2.4));
+
+const copo = (x: number, y: number, k: number) =>
+  em(x, y, k,
+    f("M-24 -112C-26 -76 -16 -62 0 -60C16 -62 26 -76 24 -112Z", COR.papel) + f("M-25 -90C-23 -72 -14 -62 0 -60C14 -62 23 -72 25 -90Z", "#7B2F45") +
+    f("M-2.5 -62L2.5 -62L2.5 -6C8 -5 16 -4 18 0L-18 0C-16 -4 -8 -5 -2.5 -6Z", COR.papel));
+
+const vela = (x: number, y: number, k: number) =>
+  em(x, y, k, f("M-7 -14L-7 -120L7 -120L7 -14Z", COR.papel) + f("M0 -158C10 -142 9 -128 0 -124C-9 -128 -10 -142 0 -158Z", COR.ouro) + f("M-26 -14L26 -14L20 0L-20 0Z", COR.ouro));
+
+/** Toalha com barra de renda, de lado a lado. */
+function toalha(largura: number, topo: number, base: number) {
+  let d = `M0 ${topo}L${largura} ${topo}L${largura} ${base}`;
+  const passo = 48;
+  for (let x = largura; x > 0; x -= passo) d += `A24 24 0 0 1 ${x - passo} ${base}`;
+  let furos = "";
+  for (let x = passo / 2; x < largura; x += passo)
+    furos += `M${x - 7} ${base + 2}A7 7 0 1 0 ${x + 7} ${base + 2}A7 7 0 1 0 ${x - 7} ${base + 2}Z`;
+  return `<path d="${d}Z${furos}" fill="${COR.papel}" fill-rule="evenodd"/>` + s(`M0 ${base - 30}L${largura} ${base - 30}`, COR.violeta, 4) + s(`M0 ${base - 20}L${largura} ${base - 20}`, COR.violeta, 1.6);
+}
+
+const travessa = f("M-150 -22L150 -22C144 -6 120 0 96 0L-96 0C-120 0 -144 -6 -150 -22Z", COR.ouro);
+
+export const mesaPosta: Cena = {
+  caixa: "0 0 1440 440",
+  planos: [
+    em(400, 330, 1.75, ramo(0, -10, 112, 184, 262, 9, 25)) + em(1040, 330, 1.75, ramo(0, -10, 112, -4, -82, 9, 25)),
+    cadeira(130, 340, 1.15) + cadeira(560, 340, 1.15) + cadeira(880, 340, 1.15) + cadeira(1310, 340, 1.15),
+    garrafa(505, 304, 1.05) + vela(935, 304, 1) + copo(1178, 304, 1) + copo(228, 304, 1) + vela(60, 304, 0.9) + garrafa(1385, 304, 0.95),
+    em(720, 304, 1.42, juntar("entradas", 1, 4)) + em(380, 282, 0.92, sardinha()) + em(380, 304, 1, travessa) + em(1060, 304, 1.25, juntar("sobremesas", 1, 3)),
+    em(596, 306, 0.95, `<g transform="translate(78,0)">${elipse(-72, -10, 10, 10, COR.beringela)}${elipse(-94, -9, 9, 9, COR.oliva)}${elipse(-83, -24, 9, 9, COR.folha)}</g>`) +
+      em(150, 306, 1, f("M-44 0C-54 -8 -52 -38 -16 -42C20 -46 44 -28 42 -8C41 -2 38 0 34 0Z", COR.ouro) + f("M-28 -32C-22 -30 -16 -22 -16 -14C-22 -20 -28 -24 -32 -24ZM-8 -37C-1 -34 4 -25 4 -16C-2 -24 -8 -28 -13 -29ZM12 -35C19 -32 24 -24 24 -15C18 -22 12 -26 7 -27Z", COR.creme)) +
+      em(1270, 306, 1.1, limao(0, -23, 23) + limao(-34, -14, 14)),
+    toalha(1440, 300, 408),
+  ],
+};
+
+const janela =
+  f("M-92 0L-92 -150C-92 -214 -48 -244 0 -244C48 -244 92 -214 92 -150L92 0Z", COR.papel) +
+  f("M-78 -12L-78 -150C-78 -204 -42 -230 0 -230C42 -230 78 -204 78 -150L78 -12Z", COR.areia) +
+  em(-10, -10, 0.92, ramo(0, 40, 120, 200, 262, 6, 30)) +
+  s("M0 -230L0 -12M-78 -130L78 -130", COR.papel, 9);
+
+const candeeiro = (x: number, h: number) =>
+  s(`M${x} 0L${x} ${h}`, COR.beringela, 3) + elipse(x, h + 44, 11, 11, COR.ouro) + f(`M${x - 13} ${h}L${x + 13} ${h}C${x + 40} ${h + 8} ${x + 52} ${h + 26} ${x + 54} ${h + 42}L${x - 54} ${h + 42}C${x - 52} ${h + 26} ${x - 40} ${h + 8} ${x - 13} ${h}Z`, COR.violeta);
+
+export const cenasEspaco: Record<"sala" | "cozinha" | "mesa", Cena> = {
+  sala: {
+    caixa: "0 0 800 560",
+    planos: [
+      em(215, 330, 1.05, janela) + em(585, 330, 1.05, janela),
+      candeeiro(400, 100),
+      cadeira(190, 512, 1.35) + cadeira(610, 512, 1.35),
+      copo(300, 352, 0.85) + copo(500, 352, 0.85) + garrafa(400, 352, 0.85),
+      f("M232 350L568 350L596 560L204 560Z", COR.papel) + s("M221 432L579 432", COR.violeta, 4) + s("M219 444L581 444", COR.violeta, 1.6),
+    ],
+  },
+  cozinha: { caixa: "-150 -178 300 222", planos: recortes.carne.map((c, i) => em(0, i * 4, 1, c.svg)) },
+  mesa: { caixa: "-150 -160 300 222", planos: recortes.entradas.map((c, i) => em(0, i * 7, 1, c.svg)) },
+};

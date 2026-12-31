@@ -4,7 +4,6 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { animate, createTimeline, createTimer, onScroll, spring, stagger, type Timeline } from "animejs";
 import { ementa } from "@/content/ementa";
 import { restaurant } from "@/content/restaurant";
-import { Marca } from "@/components/marca";
 import type { Estado } from "./cena";
 
 const { capitulos, confirmada } = ementa;
@@ -20,9 +19,9 @@ const estadoInicial = (): Estado => ({
   p0: 0, p1: 0, p2: 0, p3: 0,
 });
 
-function linhaDoTempo(estado: Estado, hero: HTMLElement, painel: HTMLElement) {
+function linhaDoTempo(estado: Estado, rosto: HTMLElement, painel: HTMLElement) {
   const tl = createTimeline({ autoplay: false, defaults: { ease: "linear" } });
-  tl.add(hero, { opacity: [1, 0], translateY: [0, -60], duration: 420, ease: "inQuad" }, 0)
+  tl.add(rosto, { opacity: [1, 0], translateY: [0, -60], duration: 420, ease: "inQuad" }, 0)
     .add(estado, { vista: 1, duration: 1050, ease: "inOutSine" }, 0)
     .add(estado, { capa: 1, duration: 1000, ease: "inOutSine" }, 100)
     .add(painel, { opacity: [0, 1], duration: 300 }, 950)
@@ -39,7 +38,7 @@ function linhaDoTempo(estado: Estado, hero: HTMLElement, painel: HTMLElement) {
 export function Livro() {
   const trilho = useRef<HTMLElement>(null);
   const tela = useRef<HTMLCanvasElement>(null);
-  const hero = useRef<HTMLDivElement>(null);
+  const rosto = useRef<HTMLDivElement>(null);
   const painel = useRef<HTMLDivElement>(null);
   const [atual, setAtual] = useState(-1);
   const [semTresD, setSemTresD] = useState(false);
@@ -87,7 +86,7 @@ export function Livro() {
     const limpar: Array<() => void> = [];
     let vivo = true;
 
-    (async () => {
+    const arrancar = async () => {
       let cena: Awaited<ReturnType<typeof import("./cena").criarCena>>;
       try {
         const { criarCena } = await import("./cena");
@@ -103,7 +102,7 @@ export function Livro() {
       if (!vivo) return cena.destruir();
       limpar.push(() => cena.destruir());
 
-      const tl: Timeline = linhaDoTempo(estado, hero.current!, painel.current!);
+      const tl: Timeline = linhaDoTempo(estado, rosto.current!, painel.current!);
       let cap = -1;
       const marcar = () => {
         const t = tl.currentTime;
@@ -128,7 +127,13 @@ export function Livro() {
       });
 
       if (calmo) estado.entrada = 1;
-      else animate(estado, { entrada: 1, duration: 1500, delay: 350, ease: "outExpo" });
+      else {
+        const entrar = animate(estado, {
+          entrada: 1, duration: 1300, ease: "outExpo",
+          autoplay: onScroll({ target: el, enter: "55% start" }),
+        });
+        limpar.push(() => entrar.revert());
+      }
       canvas.dataset.pronto = "sim";
 
       // Desenha apenas quando algo muda
@@ -175,7 +180,19 @@ export function Livro() {
         canvas.removeEventListener("pointerup", cima);
         canvas.removeEventListener("pointercancel", cima);
       });
-    })();
+    };
+
+    // O 3D só carrega quando a secção está perto
+    const perto = new IntersectionObserver(
+      ([e]) => {
+        if (!e.isIntersecting) return;
+        perto.disconnect();
+        arrancar();
+      },
+      { rootMargin: "120% 0px" },
+    );
+    perto.observe(el);
+    limpar.push(() => perto.disconnect());
 
     return () => {
       vivo = false;
@@ -195,32 +212,17 @@ export function Livro() {
   }, [atual]);
 
   return (
-    <section ref={trilho} id="inicio" className={semTresD ? "trilho sem-3d" : "trilho"}>
+    <section ref={trilho} id="livro" className={semTresD ? "trilho sem-3d" : "trilho"}>
       <div className="palco">
-        <header className="topo">
-          <button type="button" className="topo-marca" data-visivel={atual >= 0 || undefined} onClick={() => irPara(-1)} aria-label="Voltar ao início" tabIndex={atual >= 0 ? 0 : -1}>
-            <Marca />
-          </button>
-          <nav aria-label="Principal">
-            <a href="#ementa">Ementa</a>
-            <a href="#casa">A casa</a>
-            <a href="#visitar">Visitar</a>
-          </nav>
-        </header>
-
         <canvas ref={tela} className="tela" aria-hidden="true" />
 
-        <div ref={hero} className="hero" inert={atual >= 0}>
-          <h1><Marca animar className="hero-marca" /></h1>
-          <div className="hero-texto">
-            <p>{restaurant.tagline}</p>
-            <a className="botao" href={`tel:${restaurant.phone.tel}`}>Ligar para reservar</a>
-          </div>
-          <a className="hero-abrir" href="#ementa">Abrir a ementa</a>
+        <div ref={rosto} className="rosto" inert={atual >= 0}>
+          <h2>A ementa</h2>
+          <p>Abra o livro e vire as páginas, das entradas às sobremesas.</p>
+          <a className="botao" href="#ementa">Abrir o livro</a>
         </div>
 
         <div ref={painel} className="painel" id="ementa" data-ativo={atual >= 0 || undefined}>
-          <h2 className="so-leitor">Ementa</h2>
           <nav className="indice" aria-label="Capítulos da ementa">
             {capitulos.map((c, i) => (
               <button key={c.id} type="button" onClick={() => irPara(i)} aria-current={atual === i || undefined}>{c.titulo}</button>

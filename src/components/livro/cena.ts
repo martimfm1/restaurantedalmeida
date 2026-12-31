@@ -321,7 +321,7 @@ export async function criarCena(canvas: HTMLCanvasElement, capitulos: Capitulo[]
     const fracL = estreito ? 0.96 : 0.69;
     const fracA = estreito ? 0.5 : 0.8;
     const dMenu = Math.max(3.35 / (2 * tan * camara.aspect * fracL), 2.75 / (2 * tan * fracA));
-    const dCapa = Math.max(2.3 / (2 * tan * (estreito ? 0.4 : 0.56)), 1.8 / (2 * tan * camara.aspect * 0.8));
+    const dCapa = Math.max(2.3 / (2 * tan * (estreito ? 0.42 : 0.7)), 1.8 / (2 * tan * camara.aspect * 0.8));
     const d = lerp(dCapa, dMenu, v);
     const elev = lerp(0.5, 0.74, v) + estado.giroX;
     const az = estado.giroY;
@@ -333,8 +333,8 @@ export async function criarCena(canvas: HTMLCanvasElement, capitulos: Capitulo[]
     );
     camara.lookAt(alvo);
     // desloca o enquadramento para dar lugar ao texto
-    const ox = estreito ? 0 : lerp(largura * 0.03, -largura * 0.15, v);
-    const oy = estreito ? lerp(-altura * 0.1, altura * 0.17, v) : lerp(-altura * 0.245, -altura * 0.03, v);
+    const ox = estreito ? 0 : -largura * 0.15;
+    const oy = estreito ? lerp(-altura * 0.1, altura * 0.17, v) : -altura * 0.03;
     camara.setViewOffset(largura, altura, ox, oy, largura, altura);
 
     // --- livro ---
